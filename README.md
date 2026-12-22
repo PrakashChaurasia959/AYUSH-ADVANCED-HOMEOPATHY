@@ -1,10 +1,10 @@
 # Ayush Advanced Homeopathy
 
-Responsive React and Vite website with animated botanical artwork, the supplied clinic photography, and a private image-management panel.
+Responsive bilingual React and Vite website for AYUSH Advanced Homeopathy, with the supplied clinic photography, an animated botanical scene, a lazy-loaded 3D doctor character, and a private content studio.
 
 ## Local development
 
-1. Install Node.js 20 or newer.
+1. Install Node.js 24 (the Vercel runtime configured for this project).
 2. Copy `.env.example` to `.env.local` and set private values there.
 3. Run `npm install`, then `npm run dev`.
 4. Run `npm run build` to type-check and create the production build.
@@ -15,17 +15,19 @@ Never commit `.env.local` or put admin credentials or storage tokens in frontend
 
 ## Image administration and persistent storage
 
-Visit `/admin` to sign in and manage the website's image slots. The panel only uploads, replaces, or restores images; it cannot edit site copy or settings. Image files and the override catalog are stored in Vercel Blob.
+Visit `/admin/login` (or `/admin`) to sign in to the protected content studio. The studio manages images, image categories, treatment cards, doctor details, clinic contact information, language defaults, and public image assignments. Image metadata and content are stored as versioned JSON in Vercel Blob; uploaded image files are stored in the same Blob store. The 13 supplied images remain available as restore points. New uploads support JPG, PNG, and WEBP up to 4 MB, matching the Vercel serverless request limit.
 
-Create a Vercel Blob store, then configure these environment variables in the Vercel project settings for **Production**, **Preview**, and **Development** as appropriate:
+The public website defaults to Hindi and lets visitors switch instantly to English. The selected language is a browser preference only; CMS content remains in persistent cloud storage. WhatsApp consultation messages are composed from the saved public number and allow patients to review their name, preferred date, and optional phone number before choosing to send.
+
+Connect a Vercel Blob store, then configure these environment variables in the Vercel project settings for **Production**, **Preview**, and **Development** as appropriate:
 
 - `ADMIN_PHONE`
 - `ADMIN_PASSWORD`
 - `ADMIN_SESSION_SECRET` (use a randomly generated secret with at least 32 characters)
 - `BLOB_READ_WRITE_TOKEN` (the Blob store's read/write token)
 
-Set the same variables in Vercel's Development environment before pulling `.env.local` for local serverless-function testing. Do not add their actual values to GitHub. Image management returns an explicit service-unavailable error until the Blob token is configured.
+Set the same variables in Vercel's Development environment before pulling `.env.local` for local serverless-function testing. Do not add their actual values to GitHub. Persistent CMS edits and image management return an explicit service-unavailable error until the Blob token is configured. Admin credentials and session secrets are only read by serverless functions; never add them to frontend code.
 
 ## Vercel deployment
 
-Import the repository into Vercel. Vercel detects the Vite build; the included `vercel.json` routes `/admin` to the single-page app and sets security headers. Add the environment variables above, deploy, and verify `/`, `/admin`, and an authenticated image upload. The admin API and persistent image storage require Vercel's serverless runtime and Blob; `vite dev` alone serves only the frontend.
+Import the repository into Vercel. Vercel detects the Vite build; the included `vercel.json` routes `/admin` and `/admin/login` to the single-page app and sets security headers. Add the environment variables above, deploy, and verify `/`, `/admin/login`, an authenticated content save, and an image upload. The admin API and persistent image storage require Vercel's serverless runtime and Blob; `vite dev` alone serves only the frontend.
