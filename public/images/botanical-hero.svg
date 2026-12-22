@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="144" y1="49" x2="1055" y2="945" gradientUnits="userSpaceOnUse"><stop stop-color="#f2f3dd"/><stop offset="1" stop-color="#c5dac0"/></linearGradient>
+    <linearGradient id="leaf" x1="327" y1="221" x2="869" y2="764" gradientUnits="userSpaceOnUse"><stop stop-color="#bfdc98"/><stop offset=".5" stop-color="#437a4f"/><stop offset="1" stop-color="#143f35"/></linearGradient>
+    <linearGradient id="vein" x1="279" y1="758" x2="879" y2="216" gradientUnits="userSpaceOnUse"><stop stop-color="#dfeac1"/><stop offset="1" stop-color="#b1ce91"/></linearGradient>
+    <filter id="shadow" x="104" y="106" width="1000" height="874" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="26"/></filter>
+    <radialGradient id="shine"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="1000" rx="48" fill="url(#bg)"/>
+  <g opacity=".35" filter="url(#shadow)"><path d="M164 790C169 482 387 236 829 161c40 408-141 662-574 689-32-14-62-33-91-60Z" fill="#316946"/></g>
+  <circle cx="912" cy="193" r="152" fill="url(#shine)" opacity=".6"/>
+  <path d="M152 797C269 639 416 464 826 196" stroke="#668b58" stroke-width="16" stroke-linecap="round"/>
+  <path d="M158 780C177 506 364 252 816 167c29 399-137 657-568 694-33-19-63-45-90-81Z" fill="url(#leaf)"/>
+  <path d="M217 790c138-101 309-286 567-541M217 790c-7-119-56-220-110-294M319 700c-15-126-67-218-134-291M436 589c1-116-36-207-87-290M552 470c19-110-1-197-39-269M663 358c29-94 22-168 0-228M325 709c102-28 196-21 278 15M438 592c113-23 213-9 306 40M554 473c113-12 212 11 304 72M666 357c108 0 200 30 287 98" stroke="url(#vein)" stroke-linecap="round" stroke-width="8" opacity=".8"/>
+  <path d="M988 855C1032 690 1032 555 985 423" stroke="#597d52" stroke-width="12" stroke-linecap="round"/>
+  <path d="M988 705c-99-22-162-71-188-163 105-5 177 43 203 139M1002 579c15-112 68-180 170-206-2 107-55 179-154 210M990 470c-83-54-121-126-114-218 94 32 143 98 144 197" fill="#8bab6a" stroke="#d7e5b3" stroke-width="5"/>
+  <circle cx="268" cy="215" r="8" fill="#fff"/><circle cx="1018" cy="314" r="6" fill="#fff"/><circle cx="1067" cy="794" r="9" fill="#fff"/>
+</svg>
