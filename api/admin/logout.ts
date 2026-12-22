@@ -1,5 +1,5 @@
-import type { VercelRequest, VercelResponse } from "../_lib/types";
-import { clearSessionCookie, setNoStore } from "../_lib/admin";
+import type { VercelRequest, VercelResponse } from "../_lib/types.js";
+import { clearSessionCookie, setNoStore } from "../_lib/admin.js";
 
 export default function handler(request: VercelRequest, response: VercelResponse) {
   setNoStore(response);

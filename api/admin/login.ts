@@ -1,11 +1,11 @@
-import type { VercelRequest, VercelResponse } from "../_lib/types";
+import type { VercelRequest, VercelResponse } from "../_lib/types.js";
 import {
   authenticate,
   createSession,
   isAdminConfigurationError,
   setNoStore,
   setSessionCookie,
-} from "../_lib/admin";
+} from "../_lib/admin.js";
 
 export default function handler(request: VercelRequest, response: VercelResponse) {
   setNoStore(response);

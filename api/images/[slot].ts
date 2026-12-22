@@ -1,6 +1,6 @@
-import type { VercelRequest, VercelResponse } from "../_lib/types";
-import { isAdminConfigurationError, requireAdmin, setNoStore } from "../_lib/admin";
-import { deleteUploadedImage, isKnownImageId, readOverrides, writeOverrides } from "../_lib/images";
+import type { VercelRequest, VercelResponse } from "../_lib/types.js";
+import { isAdminConfigurationError, requireAdmin, setNoStore } from "../_lib/admin.js";
+import { deleteUploadedImage, isKnownImageId, readOverrides, writeOverrides } from "../_lib/images.js";
 
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   setNoStore(response);

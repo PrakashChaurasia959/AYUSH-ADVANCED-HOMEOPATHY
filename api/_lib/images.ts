@@ -1,5 +1,5 @@
 import { del, list, put } from "@vercel/blob";
-import { imageAssets } from "../../src/data/images";
+import { imageAssets } from "../../src/data/images.js";
 
 const catalogPath = "ayush-homeopathy/image-overrides.json";
 const defaultUrls = Object.fromEntries(imageAssets.map(({ id, src }) => [id, src]));

@@ -1,13 +1,13 @@
 import { put } from "@vercel/blob";
-import type { VercelRequest, VercelResponse } from "../_lib/types";
-import { isAdminConfigurationError, requireAdmin, setNoStore } from "../_lib/admin";
+import type { VercelRequest, VercelResponse } from "../_lib/types.js";
+import { isAdminConfigurationError, requireAdmin, setNoStore } from "../_lib/admin.js";
 import {
   deleteUploadedImage,
   isKnownImageId,
   requireBlobToken,
   readOverrides,
   writeOverrides,
-} from "../_lib/images";
+} from "../_lib/images.js";
 
 export const config = { api: { bodyParser: false } };
 

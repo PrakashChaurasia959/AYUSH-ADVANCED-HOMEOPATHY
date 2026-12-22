@@ -1,5 +1,5 @@
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
-import type { VercelRequest, VercelResponse } from "./types";
+import type { VercelRequest, VercelResponse } from "./types.js";
 
 const cookieName = "ayush_admin_session";
 const sessionLifetime = 8 * 60 * 60;
