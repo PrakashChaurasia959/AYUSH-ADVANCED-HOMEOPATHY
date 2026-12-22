@@ -58,7 +58,7 @@ const copy = {
     doctorTitle: ["Care is personal.", "So is your doctor."],
     doctorLarge: "Meet",
     credential: "Homeopathic physician",
-    dancingLabel: "A warm welcome from our little 3D doctor",
+    dancingLabel: "A dancing three-dimensional doctor in a white medical coat",
     careEyebrow: "AREAS OF CARE",
     careTitle: ["Start with what’s", "on your mind."],
     careIntro: "Explore some of the concerns people may wish to discuss. A consultation can help you talk through your needs and appropriate next steps.",
@@ -118,7 +118,7 @@ const copy = {
     doctorTitle: ["देखभाल व्यक्तिगत है।", "डॉक्टर भी।"],
     doctorLarge: "मिलें",
     credential: "होम्योपैथिक चिकित्सक",
-    dancingLabel: "हमारे 3D डॉक्टर की ओर से स्नेहपूर्ण स्वागत",
+    dancingLabel: "सफेद चिकित्सा कोट में नृत्य करते त्रि-आयामी डॉक्टर",
     careEyebrow: "देखभाल के क्षेत्र",
     careTitle: ["जिस चिंता पर", "बात करना चाहें।"],
     careIntro: "कुछ ऐसे विषय जिन्हें लोग परामर्श में साझा करना चाह सकते हैं। बातचीत में आपकी ज़रूरतों और उचित अगले कदमों पर चर्चा की जा सकती है।",
@@ -202,7 +202,7 @@ function HeroCanvas() {
   return ready ? <Suspense fallback={null}><LeafCanvas /></Suspense> : null;
 }
 
-function LazyDoctorScene() {
+function LazyDoctorScene({ label }: { label: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -219,7 +219,7 @@ function LazyDoctorScene() {
   }, []);
   return (
     <div className="doctor-character-scene" ref={host}>
-      {visible ? <Suspense fallback={<div className="doctor-scene-placeholder" />}><DancingDoctor /></Suspense> : <div className="doctor-scene-placeholder" />}
+      {visible ? <Suspense fallback={<div className="doctor-scene-placeholder" />}><DancingDoctor label={label} /></Suspense> : <div className="doctor-scene-placeholder" />}
     </div>
   );
 }
@@ -315,6 +315,7 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
   contentError: boolean;
 }) {
   const text = copy[language];
+  const reduceMotion = useReducedMotion();
   const settings = content.settings;
   const callUrl = `tel:${formatPhone(settings.phone)}`;
   const whatsappNumber = settings.whatsappNumber.replace(/\D/g, "");
@@ -390,15 +391,15 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
               <div className="portrait-halo" />
               <div className="portrait-orbit portrait-orbit--outer" aria-hidden="true" />
               <div className="portrait-orbit portrait-orbit--inner" aria-hidden="true" />
-              <div className="portrait-cutout">
-                <img src={siteImage(content, settings.doctorPortraitId)} alt={language === "hi" ? doctorName : `Portrait of ${doctorName}`} decoding="async" />
+              <div className="hero-doctor-stage">
+                <LazyDoctorScene label={text.dancingLabel} />
               </div>
               <div className="portrait-outline" />
               <div className="portrait-medical portrait-medical--activity" aria-hidden="true"><Heart size={19} /></div>
               <div className="portrait-medical portrait-medical--pill" aria-hidden="true"><Leaf size={19} /></div>
               <div className="portrait-medical portrait-medical--plus" aria-hidden="true"><Check size={19} /></div>
-              <div className="portrait-caption"><span className="portrait-caption-mark"><Stethoscope size={18} /></span><span><strong>{doctorName}</strong><small>{[settings.qualifications, text.credential].filter(Boolean).join(" · ")}</small></span><span className="portrait-caption-check"><Check size={15} /></span></div>
-              <motion.div className="floating-seal" animate={{ y: [0, -9, 0], rotate: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}>
+              <div className="portrait-caption"><span className="portrait-caption-mark portrait-caption-photo"><img src={siteImage(content, settings.doctorPortraitId)} alt="" decoding="async" /></span><span><strong>{doctorName}</strong><small>{[settings.qualifications, text.credential].filter(Boolean).join(" · ")}</small></span><span className="portrait-caption-check"><Check size={15} /></span></div>
+              <motion.div className="floating-seal" animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}>
                 <Leaf size={22} /><span>{language === "hi" ? "देखभाल,\nसंवेदनशीलता से" : "CARE, WITH\nINTENTION"}</span>
               </motion.div>
               <div className="portrait-sparkle sparkle-one"><Sparkles size={17} /></div>
@@ -453,10 +454,6 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
             <p>{localized(settings.introduction, language)}</p>
             <div className="doctor-credential"><span><Stethoscope size={20} /></span><div><strong>{doctorName}</strong><small>{[settings.qualifications, text.credential, settings.experience].filter(Boolean).join(" · ")}</small></div></div>
             <a className="button button-dark" href={callUrl}><Phone size={16} /> {text.callNow} <ArrowUpRight size={15} /></a>
-            <div className="doctor-character-card">
-              <LazyDoctorScene />
-              <span>{text.dancingLabel}</span>
-            </div>
           </Reveal>
         </section>
 

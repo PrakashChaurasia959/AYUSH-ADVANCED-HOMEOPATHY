@@ -145,10 +145,10 @@ function DoctorModel() {
   );
 }
 
-export default function DancingDoctor() {
+export default function DancingDoctor({ label }: { label: string }) {
   const reducedMotion = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   return (
-    <div className="dancing-doctor-canvas" role="img" aria-label="Friendly three-dimensional doctor character greeting visitors with gentle movements">
+    <div className="dancing-doctor-canvas" role="img" aria-label={label}>
       <Canvas camera={{ position: [0, 1.15, 6], fov: 34 }} dpr={[1, 1.2]} frameloop={reducedMotion ? "demand" : "always"} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}>
         <ambientLight intensity={1.6} />
         <directionalLight position={[3, 5, 5]} intensity={2.2} color="#fff1d2" />

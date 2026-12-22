@@ -148,6 +148,7 @@ function FloatingCross({ index }: FloatingObjectProps) {
   const seed = index * 2.7;
   const x = index % 2 === 0 ? -5.3 : 5.2;
   const y = index - 1;
+  const color = index % 2 === 0 ? "#315dc7" : "#e7c976";
 
   useFrame(({ clock }) => {
     if (!cross.current) return;
@@ -160,11 +161,11 @@ function FloatingCross({ index }: FloatingObjectProps) {
     <group ref={cross} position={[x, y, -0.6]} scale={0.38}>
       <mesh>
         <boxGeometry args={[0.24, 0.78, 0.14]} />
-        <meshPhysicalMaterial color="#e7c976" roughness={0.28} metalness={0.2} clearcoat={0.8} />
+        <meshPhysicalMaterial color={color} roughness={0.28} metalness={0.2} clearcoat={0.8} />
       </mesh>
       <mesh>
         <boxGeometry args={[0.78, 0.24, 0.14]} />
-        <meshPhysicalMaterial color="#e7c976" roughness={0.28} metalness={0.2} clearcoat={0.8} />
+        <meshPhysicalMaterial color={color} roughness={0.28} metalness={0.2} clearcoat={0.8} />
       </mesh>
     </group>
   );
@@ -273,6 +274,7 @@ function Scene() {
       <ambientLight intensity={1.55} />
       <directionalLight position={[4, 5, 6]} intensity={2.1} color="#fff6df" />
       <pointLight position={[-3, 1, 3]} color="#64d8be" intensity={2.5} />
+      <pointLight position={[4, -1, 2]} color="#6684ed" intensity={1.6} />
       <pointLight position={[4, -2, 2]} color="#f1c96e" intensity={1.9} />
       <pointLight position={[0, 3, -2]} color="#ffffff" intensity={1.15} />
       {Array.from({ length: 18 }, (_, index) => (
@@ -286,7 +288,7 @@ function Scene() {
       ))}
       <FloatingBottle />
       <GlowParticles color="#f2d47f" offset={0} />
-      <GlowParticles color="#63d6bf" offset={170} />
+      <GlowParticles color="#5578e8" offset={170} />
     </>
   );
 }

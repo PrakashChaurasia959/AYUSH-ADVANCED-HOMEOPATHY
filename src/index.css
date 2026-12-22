@@ -502,16 +502,17 @@ img { display: block; max-width: 100%; }
 }
 
 :root {
-  color: #123d39;
-  background: #f5fbf7;
-  --forest: #087c67;
-  --deep: #07534e;
-  --moss: #2ba88c;
-  --leaf: #d3f3e2;
-  --gold: #c9a34e;
-  --paper: #f5fbf7;
-  --ink: #143b39;
-  --muted: #647f7c;
+  color: #153654;
+  background: #f8faf8;
+  --forest: #087c58;
+  --deep: #153d72;
+  --moss: #315dc7;
+  --leaf: #d7ecdf;
+  --gold: #d0a952;
+  --paper: #f8faf8;
+  --ink: #173a53;
+  --muted: #62778d;
+  --royal: #294db3;
   --serif: "DM Serif Display", Georgia, serif;
   --mint: #e7f8ef;
   --aqua: #e5f7f5;
@@ -1071,4 +1072,59 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .upload-preview { grid-template-columns: 80px 1fr; }
   .upload-preview img { width: 80px; height: 80px; }
   .upload-preview .button { min-height: 37px; padding: 0 10px; font-size: 9px; }
+}
+
+.hero-section {
+  background:
+    radial-gradient(ellipse at 74% 40%, rgba(201, 231, 255, .76), transparent 38%),
+    radial-gradient(ellipse at 13% 13%, rgba(222, 248, 236, .92), transparent 39%),
+    linear-gradient(132deg, #fcfefd 0%, #eff8f2 42%, #e8f0fb 74%, #fff8e9 100%);
+}
+.hero-section::before {
+  background: radial-gradient(ellipse, rgba(102, 170, 223, .34), rgba(174, 235, 221, .12) 53%, transparent 73%);
+}
+.hero-section::after {
+  opacity: .44;
+  background: conic-gradient(from 25deg, rgba(45, 122, 207, .2), rgba(221, 193, 139, .2), rgba(37, 170, 124, .26), rgba(224, 214, 174, .18), rgba(45, 122, 207, .2));
+}
+.hero-copy h1 span {
+  background-image: linear-gradient(95deg, #087c58 4%, #315dc7 62%, #c3953b 100%);
+}
+.hero-doctor-stage {
+  position: absolute;
+  z-index: 2;
+  inset: -5% -4% -9%;
+  pointer-events: none;
+}
+.hero-doctor-stage .doctor-character-scene,
+.hero-doctor-stage .dancing-doctor-canvas,
+.hero-doctor-stage .doctor-scene-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.hero-doctor-stage .dancing-doctor-canvas canvas { width: 100%; height: 100%; }
+.portrait-caption-photo { overflow: hidden; padding: 0; }
+.portrait-caption-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 27%; }
+.portrait-medical--activity { color: var(--royal); }
+.portrait-medical--plus { color: var(--forest); }
+.floating-seal { background: linear-gradient(145deg, rgba(20, 91, 67, .96), rgba(39, 73, 165, .94)); }
+.intro-ribbon { background: linear-gradient(105deg, #075e46, #087e64 48%, #315dc7); }
+.section-lead h2 em,
+.doctor-copy h2 em,
+.consult-copy h2 em,
+.gallery-heading h2 em { color: var(--royal); }
+.care-card-icon { background: linear-gradient(145deg, #315dc7, #087c58); }
+.contact-section { background: linear-gradient(112deg, #10452f, #075f53 55%, #214798); }
+.button-dark { background: linear-gradient(115deg, #075c43, #087c58 62%, #315dc7); }
+.nav-cta { background: linear-gradient(110deg, #087c58, #315dc7); }
+
+@media (max-width: 700px) {
+  .hero-doctor-stage { inset: -2% -2% -6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::after,
+  .portrait-halo,
+  .hero-section .portrait-medical,
+  .hero-section .portrait-orbit { animation: none; }
 }
