@@ -6,6 +6,7 @@ import {
   Check,
   Clock3,
   Heart,
+  ImageOff,
   Instagram,
   Leaf,
   Menu,
@@ -75,6 +76,7 @@ const copy = {
     galleryFilterLabel: "Filter the image gallery by category",
     galleryAll: "All images",
     galleryEmpty: "No published images in this category yet.",
+    galleryImageUnavailable: "This saved image is unavailable right now.",
     studioGreeting: "A playful 3D hello from our care studio.",
     contactEyebrow: "A FIRST CONVERSATION",
     contactTitle: ["Whenever you’re ready,", "we’re here to listen."],
@@ -139,6 +141,7 @@ const copy = {
     galleryFilterLabel: "श्रेणी के अनुसार चित्र गैलरी फ़िल्टर करें",
     galleryAll: "सभी चित्र",
     galleryEmpty: "इस श्रेणी में अभी कोई प्रकाशित चित्र नहीं है।",
+    galleryImageUnavailable: "यह सहेजा गया चित्र अभी उपलब्ध नहीं है।",
     studioGreeting: "हमारे केयर स्टूडियो की ओर से एक 3D नमस्ते।",
     contactEyebrow: "पहली बातचीत",
     contactTitle: ["जब आप तैयार हों,", "हम सुनने के लिए हैं।"],
@@ -168,7 +171,11 @@ function currentAppPath(): AppPath {
 }
 
 function localized(value: LocalizedText, language: Language) {
-  return value[language] || value.en;
+  const translation = value[language]?.trim();
+  const isPlaceholder = language === "hi"
+    && Boolean(translation?.includes("?"))
+    && /^[?\s.,!():;'"-]+$/.test(translation ?? "");
+  return translation && !isPlaceholder ? translation : value.en || translation;
 }
 
 function brandLines(settings: CmsContent["settings"], language: Language) {
@@ -330,6 +337,7 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
   const instagramUrl = settings.instagram || "";
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [galleryCategory, setGalleryCategory] = useState<string | null>(null);
+  const [unavailableGalleryImages, setUnavailableGalleryImages] = useState<Set<string>>(() => new Set());
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [patientName, setPatientName] = useState("");
   const [appointmentDate, setAppointmentDate] = useState("");
@@ -558,10 +566,19 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
           <div className="poster-gallery">
             {gallery.map((image, index) => {
               const posterPhoto = image.categoryId === "promotional" || image.categoryId === "practice";
+              const imageSource = siteImage(content, image.id);
+              const imageUnavailable = !imageSource || unavailableGalleryImages.has(imageSource);
               return (
                 <Reveal key={image.id} delay={index % 3 * 0.04}>
-                  <button type="button" className={`gallery-tile gallery-tile-${index + 1} ${posterPhoto ? "gallery-poster" : ""}`} onClick={() => setLightbox(image.id)} aria-label={`${language === "hi" ? "खोलें" : "Open"} ${title(image)}`}>
-                    <img src={siteImage(content, image.id)} alt={description(image)} loading="lazy" />
+                  <button type="button" className={`gallery-tile gallery-tile-${index + 1} ${posterPhoto ? "gallery-poster" : ""}`} onClick={() => setLightbox(image.id)} disabled={imageUnavailable} aria-label={`${language === "hi" ? "खोलें" : "Open"} ${title(image)}`}>
+                    {imageUnavailable
+                      ? <span className="gallery-image-fallback" role="status"><ImageOff size={23} /><span>{text.galleryImageUnavailable}</span></span>
+                      : <img
+                        src={imageSource}
+                        alt={description(image)}
+                        loading="lazy"
+                        onError={() => setUnavailableGalleryImages((current) => new Set(current).add(imageSource))}
+                      />}
                     <span className="gallery-tile-overlay"><span>{localized(content.categories.find((category) => category.id === image.categoryId)?.name ?? { en: "", hi: "" }, language)}<strong>{title(image)}</strong></span><ArrowUpRight size={17} /></span>
                   </button>
                 </Reveal>
