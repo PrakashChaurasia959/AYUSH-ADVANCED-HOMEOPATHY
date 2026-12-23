@@ -72,6 +72,10 @@ const copy = {
     galleryEyebrow: "A CLOSER LOOK",
     galleryTitle: ["Stories, care &", "little details."],
     galleryIntro: "A collection of original practice images and helpful health posters. Tap any image to take a closer look.",
+    galleryFilterLabel: "Filter the image gallery by category",
+    galleryAll: "All images",
+    galleryEmpty: "No published images in this category yet.",
+    studioGreeting: "A playful 3D hello from our care studio.",
     contactEyebrow: "A FIRST CONVERSATION",
     contactTitle: ["Whenever you’re ready,", "we’re here to listen."],
     contactIntro: "Questions about the practice or online consultations? Get in touch directly — no contact form, just a conversation.",
@@ -132,6 +136,10 @@ const copy = {
     galleryEyebrow: "एक नज़दीकी नज़र",
     galleryTitle: ["कहानियाँ, देखभाल और", "छोटी-छोटी बातें।"],
     galleryIntro: "क्लिनिक की तस्वीरों और उपयोगी स्वास्थ्य पोस्टरों का संग्रह। किसी तस्वीर को बड़ा देखने के लिए चुनें।",
+    galleryFilterLabel: "श्रेणी के अनुसार चित्र गैलरी फ़िल्टर करें",
+    galleryAll: "सभी चित्र",
+    galleryEmpty: "इस श्रेणी में अभी कोई प्रकाशित चित्र नहीं है।",
+    studioGreeting: "हमारे केयर स्टूडियो की ओर से एक 3D नमस्ते।",
     contactEyebrow: "पहली बातचीत",
     contactTitle: ["जब आप तैयार हों,", "हम सुनने के लिए हैं।"],
     contactIntro: "क्लिनिक या ऑनलाइन परामर्श के बारे में कोई प्रश्न? सीधे संपर्क करें — बस एक बातचीत।",
@@ -321,6 +329,7 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
   const whatsappNumber = settings.whatsappNumber.replace(/\D/g, "");
   const instagramUrl = settings.instagram || "";
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [galleryCategory, setGalleryCategory] = useState<string | null>(null);
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [patientName, setPatientName] = useState("");
   const [appointmentDate, setAppointmentDate] = useState("");
@@ -328,7 +337,12 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
   const [consultationError, setConsultationError] = useState("");
   const availableImages = content.images.filter((image) => image.active);
   const treatments = content.treatments.filter((treatment) => treatment.active);
-  const gallery = availableImages;
+  const gallery = availableImages.filter((image) =>
+    galleryCategory === null || image.categoryId === galleryCategory,
+  );
+  const galleryCategories = content.categories.filter((category) =>
+    availableImages.some((image) => image.categoryId === category.id),
+  );
   const doctorName = localized(settings.doctorName, language);
   const title = (image: CmsImage) => localized(image.title, language);
   const description = (image: CmsImage) => localized(image.description, language);
@@ -392,7 +406,12 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
               <div className="portrait-orbit portrait-orbit--outer" aria-hidden="true" />
               <div className="portrait-orbit portrait-orbit--inner" aria-hidden="true" />
               <div className="hero-doctor-stage">
-                <LazyDoctorScene label={text.dancingLabel} />
+                <img
+                  src={siteImage(content, settings.doctorPortraitId)}
+                  alt={`${doctorName}${settings.qualifications ? `, ${settings.qualifications}` : ""}, portrait`}
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
               <div className="portrait-outline" />
               <div className="portrait-medical portrait-medical--activity" aria-hidden="true"><Heart size={19} /></div>
@@ -453,6 +472,10 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
             <p className="large-copy">{text.doctorLarge} {doctorName}{settings.qualifications ? ` (${settings.qualifications})` : ""}.</p>
             <p>{localized(settings.introduction, language)}</p>
             <div className="doctor-credential"><span><Stethoscope size={20} /></span><div><strong>{doctorName}</strong><small>{[settings.qualifications, text.credential, settings.experience].filter(Boolean).join(" · ")}</small></div></div>
+            <div className="doctor-character-card">
+              <LazyDoctorScene label={text.dancingLabel} />
+              <span>{text.studioGreeting}</span>
+            </div>
             <a className="button button-dark" href={callUrl}><Phone size={16} /> {text.callNow} <ArrowUpRight size={15} /></a>
           </Reveal>
         </section>
@@ -512,6 +535,26 @@ function Website({ onAdmin, content, onLanguageChange, language, contentError }:
             <div><p className="eyebrow"><span className="eyebrow-number">05</span> {text.galleryEyebrow}</p><h2>{text.galleryTitle[0]}<br /><em>{text.galleryTitle[1]}</em></h2></div>
             <p>{text.galleryIntro}</p>
           </Reveal>
+          <div className="gallery-filters" role="group" aria-label={text.galleryFilterLabel}>
+            <button type="button" className={galleryCategory === null ? "active" : ""} aria-pressed={galleryCategory === null} onClick={() => setGalleryCategory(null)}>
+              {text.galleryAll}<span>{availableImages.length}</span>
+            </button>
+            {galleryCategories.map((category) => {
+              const count = availableImages.filter((image) => image.categoryId === category.id).length;
+              return (
+                <button
+                  type="button"
+                  key={category.id}
+                  className={galleryCategory === category.id ? "active" : ""}
+                  aria-pressed={galleryCategory === category.id}
+                  onClick={() => setGalleryCategory(category.id)}
+                >
+                  {localized(category.name, language)}<span>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          {gallery.length === 0 && <p className="gallery-empty">{text.galleryEmpty}</p>}
           <div className="poster-gallery">
             {gallery.map((image, index) => {
               const posterPhoto = image.categoryId === "promotional" || image.categoryId === "practice";
@@ -609,6 +652,10 @@ export default function App() {
     return stored === "en" || stored === "hi" ? stored : DEFAULT_CMS_CONTENT.settings.defaultLanguage;
   });
   const isAdmin = path === "/admin" || path === "/admin/login";
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const navigate = useCallback((nextPath: AppPath, replace = false) => {
     if (window.location.pathname !== nextPath) {
